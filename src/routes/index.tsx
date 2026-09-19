@@ -1,4 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { useEffect, useState } from "react";
 import portrait from "@/assets/portrait.jpg";
 import projectNova from "@/assets/project-nova.jpg";
 import projectPulse from "@/assets/project-pulse.jpg";
@@ -56,8 +57,7 @@ const projects: Project[] = [
   },
   {
     title: "Pulse Analytics",
-    blurb:
-      "Realtime metrics dashboard with a component-driven React core.",
+    blurb: "Realtime metrics dashboard with a component-driven React core.",
     stack: "React",
     image: projectPulse,
   },
@@ -70,13 +70,87 @@ const projects: Project[] = [
   },
 ];
 
+function ThemeToggle() {
+  const [isDark, setIsDark] = useState(true);
+
+  useEffect(() => {
+    const stored = localStorage.getItem("rifat-theme");
+    if (stored === "light") {
+      setIsDark(false);
+      document.documentElement.classList.remove("dark");
+    } else {
+      setIsDark(true);
+      document.documentElement.classList.add("dark");
+    }
+  }, []);
+
+  const toggle = () => {
+    const next = !isDark;
+    setIsDark(next);
+    if (next) {
+      document.documentElement.classList.add("dark");
+      localStorage.setItem("rifat-theme", "dark");
+    } else {
+      document.documentElement.classList.remove("dark");
+      localStorage.setItem("rifat-theme", "light");
+    }
+  };
+
+  return (
+    <button
+      type="button"
+      onClick={toggle}
+      aria-label="Toggle dark and light theme"
+      className="glass-panel grid size-10 place-items-center rounded-full text-foreground transition hover:bg-foreground/15"
+    >
+      {isDark ? (
+        <svg
+          xmlns="http://www.w3.org/2000/svg"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="2"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+          className="size-[18px]"
+        >
+          <circle cx="12" cy="12" r="4" />
+          <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" />
+        </svg>
+      ) : (
+        <svg
+          xmlns="http://www.w3.org/2000/svg"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="2"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+          className="size-[18px]"
+        >
+          <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+        </svg>
+      )}
+    </button>
+  );
+}
+
 function Portfolio() {
   return (
     <div className="canvas-gradient relative min-h-screen w-full overflow-hidden font-[var(--font-body)] text-foreground">
       {/* Ambient gradient glows */}
-      <div className="pointer-events-none absolute -top-32 -left-24 h-[420px] w-[420px] rounded-full bg-primary/40 blur-3xl" />
-      <div className="pointer-events-none absolute top-40 right-[-120px] h-[460px] w-[460px] rounded-full bg-accent/30 blur-3xl" />
-      <div className="pointer-events-none absolute bottom-[-160px] left-1/3 h-[380px] w-[380px] rounded-full bg-fuchsia-500/25 blur-3xl" />
+      <div
+        className="pointer-events-none absolute -top-32 -left-24 h-[420px] w-[420px] rounded-full blur-3xl"
+        style={{ backgroundColor: "var(--glow-1)" }}
+      />
+      <div
+        className="pointer-events-none absolute top-40 right-[-120px] h-[460px] w-[460px] rounded-full blur-3xl"
+        style={{ backgroundColor: "var(--glow-2)" }}
+      />
+      <div
+        className="pointer-events-none absolute bottom-[-160px] left-1/3 h-[380px] w-[380px] rounded-full blur-3xl"
+        style={{ backgroundColor: "var(--glow-3)" }}
+      />
 
       <div className="relative mx-auto max-w-6xl px-6 py-8">
         {/* NAV */}
@@ -85,33 +159,36 @@ function Portfolio() {
             <div className="glass-panel grid size-10 place-items-center rounded-xl font-[var(--font-display)] text-sm font-bold tracking-tight">
               JR
             </div>
-            <span className="font-[var(--font-display)] text-sm font-semibold tracking-tight text-white/90">
+            <span className="font-[var(--font-display)] text-sm font-semibold tracking-tight text-foreground/90">
               Jenodine&nbsp;Islam
             </span>
           </div>
-          <div className="hidden items-center gap-8 text-sm text-white/60 md:flex">
-            <a href="#work" className="transition hover:text-white">
-              Work
-            </a>
-            <a href="#skills" className="transition hover:text-white">
-              Skills
-            </a>
-            <a href="#about" className="transition hover:text-white">
-              About
-            </a>
-            <a
-              href="#contact"
-              className="glass-panel rounded-full px-5 py-2 font-medium text-white transition hover:bg-white/20"
-            >
-              Hire me
-            </a>
+          <div className="flex items-center gap-5">
+            <div className="hidden items-center gap-8 text-sm text-muted-foreground md:flex">
+              <a href="#work" className="transition hover:text-foreground">
+                Work
+              </a>
+              <a href="#skills" className="transition hover:text-foreground">
+                Skills
+              </a>
+              <a href="#about" className="transition hover:text-foreground">
+                About
+              </a>
+              <a
+                href="#contact"
+                className="glass-panel rounded-full px-5 py-2 font-medium text-foreground transition hover:bg-foreground/15"
+              >
+                Hire me
+              </a>
+            </div>
+            <ThemeToggle />
           </div>
         </nav>
 
         {/* HERO */}
         <section className="mt-20 grid items-center gap-10 lg:grid-cols-[1.3fr_1fr]">
           <div className="rise">
-            <div className="glass-panel inline-flex items-center gap-2 rounded-full px-4 py-1.5 text-xs font-medium text-white/80">
+            <div className="glass-panel inline-flex items-center gap-2 rounded-full px-4 py-1.5 text-xs font-medium text-foreground/80">
               <span className="size-1.5 rounded-full bg-accent" /> Frontend Developer · Available
             </div>
             <h1 className="mt-6 font-[var(--font-display)] text-5xl font-bold leading-[1.02] tracking-tight md:text-6xl">
@@ -119,20 +196,20 @@ function Portfolio() {
               <br />
               Islam Rifat
             </h1>
-            <p className="mt-5 max-w-md text-base leading-relaxed text-white/55">
+            <p className="mt-5 max-w-md text-base leading-relaxed text-muted-foreground">
               I build fast, expressive interfaces with modern web tech — turning
               ideas into polished, accessible products people enjoy using.
             </p>
             <div className="mt-8 flex flex-wrap items-center gap-4">
               <a
                 href="#work"
-                className="rounded-full bg-white px-6 py-3 text-sm font-semibold text-ink transition hover:bg-white/90"
+                className="rounded-full bg-primary px-6 py-3 text-sm font-semibold text-primary-foreground transition hover:opacity-90"
               >
                 View my work
               </a>
               <a
                 href="#contact"
-                className="glass-panel rounded-full px-6 py-3 text-sm font-semibold text-white transition hover:bg-white/20"
+                className="glass-panel rounded-full px-6 py-3 text-sm font-semibold text-foreground transition hover:bg-foreground/15"
               >
                 Download CV
               </a>
@@ -161,16 +238,13 @@ function Portfolio() {
                 Skills & proficiency
               </h2>
             </div>
-            <span className="hidden text-sm text-white/40 sm:block">
+            <span className="hidden text-sm text-muted-foreground sm:block">
               Measured across shipped projects
             </span>
           </div>
           <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
             {skills.map((skill) => (
-              <div
-                key={skill.name}
-                className="rise glass-panel rounded-2xl p-5"
-              >
+              <div key={skill.name} className="rise glass-panel rounded-2xl p-5">
                 <div className="flex items-baseline justify-between">
                   <span className="font-[var(--font-display)] text-lg font-semibold">
                     {skill.name}
@@ -179,7 +253,7 @@ function Portfolio() {
                     {skill.level}%
                   </span>
                 </div>
-                <div className="mt-3 h-2 w-full overflow-hidden rounded-full bg-white/15">
+                <div className="mt-3 h-2 w-full overflow-hidden rounded-full bg-foreground/15">
                   <div
                     className="h-full rounded-full bg-gradient-to-r from-primary to-accent"
                     style={{ width: `${skill.level}%` }}
@@ -204,7 +278,7 @@ function Portfolio() {
             {projects.map((project) => (
               <article
                 key={project.title}
-                className="rise glass-panel group rounded-3xl p-4 transition hover:-translate-y-1 hover:bg-white/15"
+                className="rise glass-panel group rounded-3xl p-4 transition hover:-translate-y-1 hover:bg-foreground/10"
               >
                 <div className="aspect-[4/3] w-full overflow-hidden rounded-2xl">
                   <img
@@ -219,8 +293,10 @@ function Portfolio() {
                 <h3 className="mt-4 font-[var(--font-display)] text-lg font-semibold">
                   {project.title}
                 </h3>
-                <p className="mt-1 text-sm text-white/50">{project.blurb}</p>
-                <span className="mt-3 inline-block rounded-full bg-white/10 px-3 py-1 text-[10px] font-medium uppercase tracking-[0.12em] text-white/60">
+                <p className="mt-1 text-sm text-muted-foreground">
+                  {project.blurb}
+                </p>
+                <span className="mt-3 inline-block rounded-full bg-foreground/10 px-3 py-1 text-[10px] font-medium uppercase tracking-[0.12em] text-muted-foreground">
                   {project.stack}
                 </span>
               </article>
@@ -237,7 +313,7 @@ function Portfolio() {
             <h2 className="mt-3 max-w-[20ch] font-[var(--font-display)] text-3xl font-bold tracking-tight md:text-4xl">
               Building the web, one component at a time.
             </h2>
-            <p className="mt-5 max-w-2xl text-base leading-relaxed text-white/60">
+            <p className="mt-5 max-w-2xl text-base leading-relaxed text-muted-foreground">
               I'm a frontend developer based in Dhaka, Bangladesh, focused on
               turning design and product ideas into accessible, performant
               interfaces. I work most comfortably in React and Tailwind, and I
@@ -246,25 +322,25 @@ function Portfolio() {
             </p>
             <dl className="mt-8 grid grid-cols-2 gap-6 sm:grid-cols-4">
               <div>
-                <dt className="text-xs uppercase tracking-[0.14em] text-white/40">
+                <dt className="text-xs uppercase tracking-[0.14em] text-muted-foreground/70">
                   Location
                 </dt>
                 <dd className="mt-1.5 text-sm font-medium">Dhaka, BD</dd>
               </div>
               <div>
-                <dt className="text-xs uppercase tracking-[0.14em] text-white/40">
+                <dt className="text-xs uppercase tracking-[0.14em] text-muted-foreground/70">
                   Role
                 </dt>
                 <dd className="mt-1.5 text-sm font-medium">Frontend Developer</dd>
               </div>
               <div>
-                <dt className="text-xs uppercase tracking-[0.14em] text-white/40">
+                <dt className="text-xs uppercase tracking-[0.14em] text-muted-foreground/70">
                   Status
                 </dt>
                 <dd className="mt-1.5 text-sm font-medium">Open to work</dd>
               </div>
               <div>
-                <dt className="text-xs uppercase tracking-[0.14em] text-white/40">
+                <dt className="text-xs uppercase tracking-[0.14em] text-muted-foreground/70">
                   Focus
                 </dt>
                 <dd className="mt-1.5 text-sm font-medium">UI & UX</dd>
@@ -283,13 +359,13 @@ function Portfolio() {
               <h2 className="mt-3 max-w-[20ch] font-[var(--font-display)] text-3xl font-bold tracking-tight md:text-4xl">
                 Let's build something together.
               </h2>
-              <p className="mt-3 max-w-md text-base text-white/55">
+              <p className="mt-3 max-w-md text-base text-muted-foreground">
                 Available for freelance and full-time frontend roles.
               </p>
             </div>
             <a
               href="mailto:hello@rifat.dev"
-              className="inline-flex shrink-0 items-center rounded-full bg-white px-7 py-4 text-sm font-semibold text-ink transition hover:bg-white/90"
+              className="inline-flex shrink-0 items-center rounded-full bg-primary px-7 py-4 text-sm font-semibold text-primary-foreground transition hover:opacity-90"
             >
               hello@rifat.dev
             </a>
@@ -297,16 +373,16 @@ function Portfolio() {
         </section>
 
         {/* FOOTER */}
-        <footer className="mt-16 flex flex-col items-center justify-between gap-4 border-t border-white/10 pt-8 text-sm text-white/45 md:flex-row">
+        <footer className="mt-16 flex flex-col items-center justify-between gap-4 border-t border-foreground/10 pt-8 text-sm text-muted-foreground md:flex-row">
           <span>© 2026 Md. Jenodine Islam Rifat</span>
           <div className="flex gap-6">
-            <a href="#" className="transition hover:text-white">
+            <a href="#" className="transition hover:text-foreground">
               GitHub
             </a>
-            <a href="#" className="transition hover:text-white">
+            <a href="#" className="transition hover:text-foreground">
               LinkedIn
             </a>
-            <a href="mailto:hello@rifat.dev" className="transition hover:text-white">
+            <a href="mailto:hello@rifat.dev" className="transition hover:text-foreground">
               Email
             </a>
           </div>
