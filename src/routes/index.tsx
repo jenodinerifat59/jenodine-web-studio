@@ -371,7 +371,8 @@ function Portfolio() {
 
         {/* ABOUT */}
         <section id="about" className="mt-20">
-          <div className="rise glass-panel rounded-3xl p-8 md:p-12">
+          <Reveal>
+            <div className="glass-panel rounded-3xl p-8 transition duration-300 hover:bg-foreground/5 md:p-12">
             <p className="text-xs font-semibold uppercase tracking-[0.25em] text-accent">
               About
             </p>
