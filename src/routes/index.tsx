@@ -221,16 +221,16 @@ function Portfolio() {
     <div className="canvas-gradient relative min-h-screen w-full overflow-hidden font-[var(--font-body)] text-foreground">
       {/* Ambient gradient glows */}
       <div
-        className="pointer-events-none absolute -top-32 -left-24 h-[420px] w-[420px] rounded-full blur-3xl"
+        className="animate-drift pointer-events-none absolute -top-32 -left-24 h-[420px] w-[420px] rounded-full blur-3xl"
         style={{ backgroundColor: "var(--glow-1)" }}
       />
       <div
-        className="pointer-events-none absolute top-40 right-[-120px] h-[460px] w-[460px] rounded-full blur-3xl"
-        style={{ backgroundColor: "var(--glow-2)" }}
+        className="animate-drift pointer-events-none absolute top-40 right-[-120px] h-[460px] w-[460px] rounded-full blur-3xl"
+        style={{ backgroundColor: "var(--glow-2)", animationDelay: "-6s" }}
       />
       <div
-        className="pointer-events-none absolute bottom-[-160px] left-1/3 h-[380px] w-[380px] rounded-full blur-3xl"
-        style={{ backgroundColor: "var(--glow-3)" }}
+        className="animate-drift pointer-events-none absolute bottom-[-160px] left-1/3 h-[380px] w-[380px] rounded-full blur-3xl"
+        style={{ backgroundColor: "var(--glow-3)", animationDelay: "-11s" }}
       />
 
       <div className="relative mx-auto max-w-6xl px-6 py-8">
@@ -275,7 +275,7 @@ function Portfolio() {
             <h1 className="mt-6 font-[var(--font-display)] text-5xl font-bold leading-[1.02] tracking-tight md:text-6xl">
               Md. Jenodine
               <br />
-              Islam Rifat
+              <span className="text-gradient">Islam Rifat</span>
             </h1>
             <p className="mt-5 max-w-md text-base leading-relaxed text-muted-foreground">
               I build fast, expressive interfaces with modern web tech — turning
