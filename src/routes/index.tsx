@@ -433,11 +433,12 @@ function Portfolio() {
             </div>
             <a
               href="mailto:hello@rifat.dev"
-              className="inline-flex shrink-0 items-center rounded-full bg-primary px-7 py-4 text-sm font-semibold text-primary-foreground transition hover:opacity-90"
+              className="inline-flex shrink-0 items-center rounded-full bg-primary px-7 py-4 text-sm font-semibold text-primary-foreground transition duration-300 hover:scale-105 hover:opacity-90"
             >
               hello@rifat.dev
             </a>
-          </div>
+            </div>
+          </Reveal>
         </section>
 
         {/* FOOTER */}
