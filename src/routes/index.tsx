@@ -412,12 +412,14 @@ function Portfolio() {
                 <dd className="mt-1.5 text-sm font-medium">UI & UX</dd>
               </div>
             </dl>
-          </div>
+            </div>
+          </Reveal>
         </section>
 
         {/* CONTACT */}
         <section id="contact" className="mt-20">
-          <div className="rise glass-panel flex flex-col items-start justify-between gap-6 rounded-3xl p-8 md:flex-row md:items-center md:p-12">
+          <Reveal>
+            <div className="glass-panel flex flex-col items-start justify-between gap-6 rounded-3xl p-8 transition duration-300 hover:bg-foreground/5 md:flex-row md:items-center md:p-12">
             <div>
               <p className="text-xs font-semibold uppercase tracking-[0.25em] text-accent">
                 Get in touch
