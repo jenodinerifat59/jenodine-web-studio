@@ -316,7 +316,7 @@ function Portfolio() {
                 Capabilities
               </p>
               <h2 className="mt-2 font-[var(--font-display)] text-3xl font-bold tracking-tight">
-                Skills & proficiency
+                Skills &amp; <span className="text-gradient">proficiency</span>
               </h2>
             </div>
             <span className="hidden text-sm text-muted-foreground sm:block">
@@ -324,23 +324,8 @@ function Portfolio() {
             </span>
           </div>
           <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-            {skills.map((skill) => (
-              <div key={skill.name} className="rise glass-panel rounded-2xl p-5">
-                <div className="flex items-baseline justify-between">
-                  <span className="font-[var(--font-display)] text-lg font-semibold">
-                    {skill.name}
-                  </span>
-                  <span className="text-sm font-medium text-accent">
-                    {skill.level}%
-                  </span>
-                </div>
-                <div className="mt-3 h-2 w-full overflow-hidden rounded-full bg-foreground/15">
-                  <div
-                    className="h-full rounded-full bg-gradient-to-r from-primary to-accent"
-                    style={{ width: `${skill.level}%` }}
-                  />
-                </div>
-              </div>
+            {skills.map((skill, i) => (
+              <SkillCard key={skill.name} skill={skill} delay={i * 80} />
             ))}
           </div>
         </section>
