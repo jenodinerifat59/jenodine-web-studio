@@ -1,5 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
 import portrait from "@/assets/portrait.jpg";
 import projectNova from "@/assets/project-nova.jpg";
 import projectPulse from "@/assets/project-pulse.jpg";
@@ -69,6 +69,87 @@ const projects: Project[] = [
     image: projectLedgerly,
   },
 ];
+
+function Reveal({
+  children,
+  className = "",
+  delay = 0,
+}: {
+  children: ReactNode;
+  className?: string;
+  delay?: number;
+}) {
+  const ref = useRef<HTMLDivElement>(null);
+  const [visible, setVisible] = useState(false);
+
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          setVisible(true);
+          observer.disconnect();
+        }
+      },
+      { threshold: 0.15 },
+    );
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, []);
+
+  return (
+    <div
+      ref={ref}
+      style={{ "--reveal-delay": `${delay}ms` } as CSSProperties}
+      className={`reveal ${visible ? "reveal-visible" : ""} ${className}`}
+    >
+      {children}
+    </div>
+  );
+}
+
+function SkillCard({ skill, delay }: { skill: Skill; delay: number }) {
+  const ref = useRef<HTMLDivElement>(null);
+  const [visible, setVisible] = useState(false);
+
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          setVisible(true);
+          observer.disconnect();
+        }
+      },
+      { threshold: 0.3 },
+    );
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, []);
+
+  return (
+    <div
+      ref={ref}
+      style={{ "--reveal-delay": `${delay}ms` } as CSSProperties}
+      className={`reveal glass-panel rounded-2xl p-5 transition hover:-translate-y-1 hover:bg-foreground/10 ${visible ? "reveal-visible" : ""}`}
+    >
+      <div className="flex items-baseline justify-between">
+        <span className="font-[var(--font-display)] text-lg font-semibold">
+          {skill.name}
+        </span>
+        <span className="text-sm font-medium text-accent">{skill.level}%</span>
+      </div>
+      <div className="mt-3 h-2 w-full overflow-hidden rounded-full bg-foreground/15">
+        <div
+          className="bar-fill h-full rounded-full bg-gradient-to-r from-primary to-accent"
+          style={{ width: visible ? `${skill.level}%` : "0%" }}
+        />
+      </div>
+    </div>
+  );
+}
 
 function ThemeToggle() {
   const [isDark, setIsDark] = useState(true);
