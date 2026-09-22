@@ -1,5 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
 import portrait from "@/assets/portrait.jpg";
 import projectNova from "@/assets/project-nova.jpg";
 import projectPulse from "@/assets/project-pulse.jpg";
@@ -69,6 +69,87 @@ const projects: Project[] = [
     image: projectLedgerly,
   },
 ];
+
+function Reveal({
+  children,
+  className = "",
+  delay = 0,
+}: {
+  children: ReactNode;
+  className?: string;
+  delay?: number;
+}) {
+  const ref = useRef<HTMLDivElement>(null);
+  const [visible, setVisible] = useState(false);
+
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          setVisible(true);
+          observer.disconnect();
+        }
+      },
+      { threshold: 0.15 },
+    );
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, []);
+
+  return (
+    <div
+      ref={ref}
+      style={{ "--reveal-delay": `${delay}ms` } as CSSProperties}
+      className={`reveal ${visible ? "reveal-visible" : ""} ${className}`}
+    >
+      {children}
+    </div>
+  );
+}
+
+function SkillCard({ skill, delay }: { skill: Skill; delay: number }) {
+  const ref = useRef<HTMLDivElement>(null);
+  const [visible, setVisible] = useState(false);
+
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          setVisible(true);
+          observer.disconnect();
+        }
+      },
+      { threshold: 0.3 },
+    );
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, []);
+
+  return (
+    <div
+      ref={ref}
+      style={{ "--reveal-delay": `${delay}ms` } as CSSProperties}
+      className={`reveal glass-panel rounded-2xl p-5 transition hover:-translate-y-1 hover:bg-foreground/10 ${visible ? "reveal-visible" : ""}`}
+    >
+      <div className="flex items-baseline justify-between">
+        <span className="font-[var(--font-display)] text-lg font-semibold">
+          {skill.name}
+        </span>
+        <span className="text-sm font-medium text-accent">{skill.level}%</span>
+      </div>
+      <div className="mt-3 h-2 w-full overflow-hidden rounded-full bg-foreground/15">
+        <div
+          className="bar-fill h-full rounded-full bg-gradient-to-r from-primary to-accent"
+          style={{ width: visible ? `${skill.level}%` : "0%" }}
+        />
+      </div>
+    </div>
+  );
+}
 
 function ThemeToggle() {
   const [isDark, setIsDark] = useState(true);
@@ -140,16 +221,16 @@ function Portfolio() {
     <div className="canvas-gradient relative min-h-screen w-full overflow-hidden font-[var(--font-body)] text-foreground">
       {/* Ambient gradient glows */}
       <div
-        className="pointer-events-none absolute -top-32 -left-24 h-[420px] w-[420px] rounded-full blur-3xl"
+        className="animate-drift pointer-events-none absolute -top-32 -left-24 h-[420px] w-[420px] rounded-full blur-3xl"
         style={{ backgroundColor: "var(--glow-1)" }}
       />
       <div
-        className="pointer-events-none absolute top-40 right-[-120px] h-[460px] w-[460px] rounded-full blur-3xl"
-        style={{ backgroundColor: "var(--glow-2)" }}
+        className="animate-drift pointer-events-none absolute top-40 right-[-120px] h-[460px] w-[460px] rounded-full blur-3xl"
+        style={{ backgroundColor: "var(--glow-2)", animationDelay: "-6s" }}
       />
       <div
-        className="pointer-events-none absolute bottom-[-160px] left-1/3 h-[380px] w-[380px] rounded-full blur-3xl"
-        style={{ backgroundColor: "var(--glow-3)" }}
+        className="animate-drift pointer-events-none absolute bottom-[-160px] left-1/3 h-[380px] w-[380px] rounded-full blur-3xl"
+        style={{ backgroundColor: "var(--glow-3)", animationDelay: "-11s" }}
       />
 
       <div className="relative mx-auto max-w-6xl px-6 py-8">
@@ -194,7 +275,7 @@ function Portfolio() {
             <h1 className="mt-6 font-[var(--font-display)] text-5xl font-bold leading-[1.02] tracking-tight md:text-6xl">
               Md. Jenodine
               <br />
-              Islam Rifat
+              <span className="text-gradient">Islam Rifat</span>
             </h1>
             <p className="mt-5 max-w-md text-base leading-relaxed text-muted-foreground">
               I build fast, expressive interfaces with modern web tech — turning
@@ -235,7 +316,7 @@ function Portfolio() {
                 Capabilities
               </p>
               <h2 className="mt-2 font-[var(--font-display)] text-3xl font-bold tracking-tight">
-                Skills & proficiency
+                Skills &amp; <span className="text-gradient">proficiency</span>
               </h2>
             </div>
             <span className="hidden text-sm text-muted-foreground sm:block">
@@ -243,23 +324,8 @@ function Portfolio() {
             </span>
           </div>
           <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-            {skills.map((skill) => (
-              <div key={skill.name} className="rise glass-panel rounded-2xl p-5">
-                <div className="flex items-baseline justify-between">
-                  <span className="font-[var(--font-display)] text-lg font-semibold">
-                    {skill.name}
-                  </span>
-                  <span className="text-sm font-medium text-accent">
-                    {skill.level}%
-                  </span>
-                </div>
-                <div className="mt-3 h-2 w-full overflow-hidden rounded-full bg-foreground/15">
-                  <div
-                    className="h-full rounded-full bg-gradient-to-r from-primary to-accent"
-                    style={{ width: `${skill.level}%` }}
-                  />
-                </div>
-              </div>
+            {skills.map((skill, i) => (
+              <SkillCard key={skill.name} skill={skill} delay={i * 80} />
             ))}
           </div>
         </section>
@@ -275,38 +341,38 @@ function Portfolio() {
             </h2>
           </div>
           <div className="grid gap-6 md:grid-cols-3">
-            {projects.map((project) => (
-              <article
-                key={project.title}
-                className="rise glass-panel group rounded-3xl p-4 transition hover:-translate-y-1 hover:bg-foreground/10"
-              >
-                <div className="aspect-[4/3] w-full overflow-hidden rounded-2xl">
-                  <img
-                    src={project.image}
-                    alt={project.title}
-                    width={1024}
-                    height={768}
-                    loading="lazy"
-                    className="h-full w-full object-cover transition duration-500 group-hover:scale-105"
-                  />
-                </div>
-                <h3 className="mt-4 font-[var(--font-display)] text-lg font-semibold">
-                  {project.title}
-                </h3>
-                <p className="mt-1 text-sm text-muted-foreground">
-                  {project.blurb}
-                </p>
-                <span className="mt-3 inline-block rounded-full bg-foreground/10 px-3 py-1 text-[10px] font-medium uppercase tracking-[0.12em] text-muted-foreground">
-                  {project.stack}
-                </span>
-              </article>
+            {projects.map((project, i) => (
+              <Reveal key={project.title} delay={i * 140}>
+                <article className="glass-panel group h-full rounded-3xl p-4 transition duration-300 hover:-translate-y-2 hover:bg-foreground/10 hover:shadow-2xl hover:shadow-primary/20">
+                  <div className="aspect-[4/3] w-full overflow-hidden rounded-2xl">
+                    <img
+                      src={project.image}
+                      alt={project.title}
+                      width={1024}
+                      height={768}
+                      loading="lazy"
+                      className="h-full w-full object-cover transition duration-500 group-hover:scale-110 group-hover:rotate-1"
+                    />
+                  </div>
+                  <h3 className="mt-4 font-[var(--font-display)] text-lg font-semibold">
+                    {project.title}
+                  </h3>
+                  <p className="mt-1 text-sm text-muted-foreground">
+                    {project.blurb}
+                  </p>
+                  <span className="mt-3 inline-block rounded-full bg-foreground/10 px-3 py-1 text-[10px] font-medium uppercase tracking-[0.12em] text-muted-foreground">
+                    {project.stack}
+                  </span>
+                </article>
+              </Reveal>
             ))}
           </div>
         </section>
 
         {/* ABOUT */}
         <section id="about" className="mt-20">
-          <div className="rise glass-panel rounded-3xl p-8 md:p-12">
+          <Reveal>
+            <div className="glass-panel rounded-3xl p-8 transition duration-300 hover:bg-foreground/5 md:p-12">
             <p className="text-xs font-semibold uppercase tracking-[0.25em] text-accent">
               About
             </p>
@@ -346,12 +412,14 @@ function Portfolio() {
                 <dd className="mt-1.5 text-sm font-medium">UI & UX</dd>
               </div>
             </dl>
-          </div>
+            </div>
+          </Reveal>
         </section>
 
         {/* CONTACT */}
         <section id="contact" className="mt-20">
-          <div className="rise glass-panel flex flex-col items-start justify-between gap-6 rounded-3xl p-8 md:flex-row md:items-center md:p-12">
+          <Reveal>
+            <div className="glass-panel flex flex-col items-start justify-between gap-6 rounded-3xl p-8 transition duration-300 hover:bg-foreground/5 md:flex-row md:items-center md:p-12">
             <div>
               <p className="text-xs font-semibold uppercase tracking-[0.25em] text-accent">
                 Get in touch
@@ -365,11 +433,12 @@ function Portfolio() {
             </div>
             <a
               href="mailto:hello@rifat.dev"
-              className="inline-flex shrink-0 items-center rounded-full bg-primary px-7 py-4 text-sm font-semibold text-primary-foreground transition hover:opacity-90"
+              className="inline-flex shrink-0 items-center rounded-full bg-primary px-7 py-4 text-sm font-semibold text-primary-foreground transition duration-300 hover:scale-105 hover:opacity-90"
             >
               hello@rifat.dev
             </a>
-          </div>
+            </div>
+          </Reveal>
         </section>
 
         {/* FOOTER */}
