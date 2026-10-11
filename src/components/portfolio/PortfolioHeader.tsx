@@ -4,7 +4,7 @@ import { profile } from "@/data/portfolio";
 import { ThemeToggle } from "./ThemeToggle";
 
 export function PortfolioHeader() {
-  const goHome = (e: React.MouseEvent<HTMLAnchorElement>) => {
+  const goHome = (e: MouseEvent<HTMLAnchorElement>) => {
     // On "/" there is nothing to navigate — scroll to top and clear any #anchor.
     // Elsewhere, let the Link do the navigation.
     if (window.location.pathname !== "/") return;
