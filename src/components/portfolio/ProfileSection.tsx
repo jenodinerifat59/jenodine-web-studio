@@ -1,4 +1,4 @@
-import portrait from "@/assets/portrait.jpg";
+import portrait from "@/assets/image.png";
 import { profile } from "@/data/portfolio";
 import { DownloadCV } from "./DownloadCV";
 

@@ -1,6 +1,6 @@
-import projectNova from "@/assets/project-nova.jpg";
-import projectPulse from "@/assets/project-pulse.jpg";
-import projectLedgerly from "@/assets/project-ledgerly.jpg";
+import projectNova from "../assets/bazer-dor.png";
+import projectPulse from "../assets/bangla-news-24.png";
+import projectLedgerly from "../assets/fit-log.png";
 
 export type Skill = { name: string; level: number };
 
@@ -24,23 +24,23 @@ export type Project = {
 
 export const projects: Project[] = [
   {
-    title: "Nova Commerce",
+    title: "Bazar Dor",
     blurb:
-      "A checkout-first storefront built in Next.js with an emphasis on speed.",
+      "A real-time market price tracking platform built with Next.js to help users explore daily",
     stack: "Next.js",
     image: projectNova,
   },
   {
-    title: "Pulse Analytics",
-    blurb: "Realtime metrics dashboard with a component-driven React core.",
-    stack: "React",
+    title: "Bangla News 24",
+    blurb: "A modern Bangla news platform delivering category-based news with a responsive user interface.",
+    stack: "Next.js",
     image: projectPulse,
   },
   {
-    title: "Ledgerly",
+    title: "Fit-Log",
     blurb:
-      "A personal-finance app styled with Tailwind and crafted microinteractions.",
-    stack: "Tailwind",
+      "A fitness tracking application that helps users explore workouts and manage their personalized workout plans",
+    stack: "React.js",
     image: projectLedgerly,
   },
 ];
@@ -50,17 +50,17 @@ export const profile = {
   name: "Md. Jenodine Islam Rifat",
   firstLine: "Md. Jenodine",
   secondLine: "Islam Rifat",
-  navigationName: "Jenodine Islam",
+  navigationName: "Jenodine Rifat",
   initials: "JR",
   introduction: "I build fast, expressive interfaces with modern web tech — turning ideas into polished, accessible products people enjoy using.",
-  email: "hello@rifat.dev",
+  email: "mdjenodineislamrifat@gmail.com",
   cvUrl: "",
   about: "I'm a frontend developer based in Dhaka, Bangladesh, focused on turning design and product ideas into accessible, performant interfaces. I work most comfortably in React and Tailwind, and I care about the details that make a UI feel considered — layout, motion, and the small interactions in between.",
   location: "Dhaka, BD",
   role: "Frontend Developer",
   status: "Open to work",
-  focus: "UI & UX",
+  focus: "Aspiring Full-Stack Developer",
   availability: "Available for freelance and full-time frontend roles.",
-  githubUrl: "#",
-  linkedinUrl: "#",
+  githubUrl: "https://github.com/jenodinerifat59",
+  linkedinUrl: "https://www.linkedin.com/in/jenodinerifat",
 };
