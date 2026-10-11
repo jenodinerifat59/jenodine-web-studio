@@ -1,4 +1,5 @@
 import { Link } from "@tanstack/react-router";
+import type { MouseEvent } from "react";
 import { profile } from "@/data/portfolio";
 import { ThemeToggle } from "./ThemeToggle";
 
