@@ -31,7 +31,7 @@ export const Route = createFileRoute("/")({
 
 function Portfolio() {
   return (
-    <div className="canvas-gradient relative min-h-screen w-full overflow-hidden font-[var(--font-body)] text-foreground">
+    <div className="canvas-gradient relative min-h-screen w-full overflow-x-clip font-[var(--font-body)] text-foreground">
       {/* Ambient gradient glows */}
       <div
         className="animate-drift pointer-events-none absolute -top-32 -left-24 h-[420px] w-[420px] rounded-full blur-3xl"
@@ -46,9 +46,9 @@ function Portfolio() {
         style={{ backgroundColor: "var(--glow-3)", animationDelay: "-11s" }}
       />
 
-      <div className="relative mx-auto max-w-6xl px-6 py-8">
+      <PortfolioHeader />
 
-        <PortfolioHeader />
+      <div className="relative mx-auto max-w-6xl px-6 pb-8">
         <ProfileSection />
         <SkillsSection />
         <ProjectsSection />
