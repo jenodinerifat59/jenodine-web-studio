@@ -3,8 +3,12 @@ import { profile } from "@/data/portfolio";
 import { ThemeToggle } from "./ThemeToggle";
 
 export function PortfolioHeader() {
-  const goHome = () => {
-    // Already on "/" — the link itself won't scroll, so do it explicitly.
+  const goHome = (e: React.MouseEvent<HTMLAnchorElement>) => {
+    // On "/" there is nothing to navigate — scroll to top and clear any #anchor.
+    // Elsewhere, let the Link do the navigation.
+    if (window.location.pathname !== "/") return;
+    e.preventDefault();
+    if (window.location.hash) window.history.replaceState(null, "", "/");
     window.scrollTo({ top: 0, behavior: "smooth" });
   };
 
