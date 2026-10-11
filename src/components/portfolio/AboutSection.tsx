@@ -3,7 +3,7 @@ import { Reveal } from "./Reveal";
 
 export function AboutSection() {
   return (
-<section id="about" className="mt-20">
+<section id="about" className="mt-20 scroll-mt-28">
           <Reveal>
             <div className="glass-panel rounded-3xl p-8 transition duration-300 hover:bg-foreground/5 md:p-12">
             <p className="text-xs font-semibold uppercase tracking-[0.25em] text-accent">

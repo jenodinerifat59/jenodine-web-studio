@@ -36,6 +36,7 @@
   --color-border: var(--border);
   --color-input: var(--input);
   --color-ring: var(--ring);
+  --color-header: var(--header-bg);
 
   --color-ink: var(--ink);
   --color-brand: var(--brand);
@@ -50,6 +51,7 @@
   --radius: 0.75rem;
 
   --background: oklch(0.98 0.01 250);
+  --header-bg: oklch(0.98 0.01 250 / 0.96);
   --foreground: oklch(0.16 0.03 255);
   --card: oklch(1 0 0);
   --card-foreground: oklch(0.16 0.03 255);
@@ -89,6 +91,7 @@
 /* DARK THEME (Frosted Glass) */
 .dark {
   --background: oklch(0.16 0.03 255);
+  --header-bg: oklch(0.16 0.03 255 / 0.88);
   --foreground: oklch(0.98 0.005 247);
   --card: oklch(0.21 0.03 257);
   --card-foreground: oklch(0.98 0.005 247);
@@ -231,5 +234,15 @@
     transition: none !important;
     opacity: 1 !important;
     transform: none !important;
+  }
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
   }
 }

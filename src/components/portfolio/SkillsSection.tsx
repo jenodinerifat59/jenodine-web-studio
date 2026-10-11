@@ -45,7 +45,7 @@ function SkillCard({ skill, delay }: { skill: Skill; delay: number }) {
 
 export function SkillsSection() {
   return (
-<section id="skills" className="mt-20">
+<section id="skills" className="mt-20 scroll-mt-28">
           <div className="mb-8 flex items-end justify-between">
             <div>
               <p className="text-xs font-semibold uppercase tracking-[0.25em] text-accent">

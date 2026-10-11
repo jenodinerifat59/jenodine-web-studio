@@ -3,7 +3,7 @@ import { Reveal } from "./Reveal";
 
 export function ProjectsSection() {
   return (
-<section id="work" className="mt-20">
+<section id="work" className="mt-20 scroll-mt-28">
           <div className="mb-8">
             <p className="text-xs font-semibold uppercase tracking-[0.25em] text-accent">
               Selected work
