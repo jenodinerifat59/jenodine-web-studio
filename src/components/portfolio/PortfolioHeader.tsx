@@ -14,7 +14,7 @@ export function PortfolioHeader() {
   };
 
   return (
-    <header className="sticky top-0 z-50 border-b border-border/50 bg-header backdrop-blur-xl">
+    <header className="sticky top-0 z-50 border-b border-border/50 bg-header backdrop-blur-2xl">
       <nav className="mx-auto flex max-w-6xl items-center justify-between px-6 py-4">
         <Link
           to="/"
