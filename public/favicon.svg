@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <rect width="64" height="64" rx="16" fill="#090d16" />
+  <rect width="62" height="62" x="1" y="1" rx="15" fill="none" stroke="#38bdf8" stroke-width="2" opacity="0.6" />
+  <text x="50%" y="54%" font-family="system-ui, sans-serif" font-weight="800" font-size="26" fill="#38bdf8" text-anchor="middle" dominant-baseline="middle" letter-spacing="-1">JR</text>
+</svg>
