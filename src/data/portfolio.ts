@@ -33,16 +33,16 @@ export const projects: Project[] = [
       "A real-time market price tracking platform built with Next.js to help users explore daily",
     stack: "Next.js",
     image: projectNova,
-    liveUrl: "",
-    githubUrl: "",
+    liveUrl: "https://bazar-dor-two-jet.vercel.app/",
+    githubUrl: "https://github.com/jenodinerifat59/Bazar-Dor",
   },
   {
     title: "Bangla News 24",
     blurb: "A modern Bangla news platform delivering category-based news with a responsive user interface.",
     stack: "Next.js",
     image: projectPulse,
-    liveUrl: "",
-    githubUrl: "",
+    liveUrl: "https://bangla-news-24-kx5r.vercel.app/",
+    githubUrl: "https://github.com/jenodinerifat59/bangla-news-24",
   },
   {
     title: "Fit-Log",
@@ -50,8 +50,8 @@ export const projects: Project[] = [
       "A fitness tracking application that helps users explore workouts and manage their personalized workout plans",
     stack: "React.js",
     image: projectLedgerly,
-    liveUrl: "",
-    githubUrl: "",
+    liveUrl: "https://fit-log-2nxu.vercel.app/",
+    githubUrl: "https://github.com/jenodinerifat59/Fit-Log",
   },
 ];
 

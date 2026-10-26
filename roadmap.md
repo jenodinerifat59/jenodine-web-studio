@@ -7,4 +7,4 @@
 - [x] Reorder sections: Nav → Hero → About → Skills → Projects → Get in touch → Footer.
 - [x] About section: show hero portrait with animation; both images animated (float).
 - [ ] Get in touch: WhatsApp number below email — blocked: awaiting the user's number.
-- [ ] Projects: live + GitHub links per project — blocked: awaiting the user's URLs.
+- [x] Projects: live + GitHub links per project (Bazar Dor, Bangla News 24, Fit-Log).
