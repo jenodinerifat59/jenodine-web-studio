@@ -50,9 +50,9 @@ function Portfolio() {
 
       <div className="relative mx-auto max-w-6xl px-6 pb-8">
         <ProfileSection />
+        <AboutSection />
         <SkillsSection />
         <ProjectsSection />
-        <AboutSection />
         <ContactSection />
         <PortfolioFooter />
       </div>
