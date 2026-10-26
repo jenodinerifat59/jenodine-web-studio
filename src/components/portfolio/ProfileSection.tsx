@@ -34,7 +34,7 @@ export function ProfileSection() {
               width={1088}
               height={1280}
               loading="eager"
-              className="aspect-[4/5] w-full rounded-2xl object-cover"
+              className="animate-float aspect-[4/5] w-full rounded-2xl object-cover"
             />
           </div>
         </section>
