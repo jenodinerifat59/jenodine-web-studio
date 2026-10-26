@@ -66,7 +66,7 @@ export const profile = {
   // Add your WhatsApp number in international format, e.g. "8801XXXXXXXXX" ("" hides it).
   whatsapp: "",
   email: "mdjenodineislamrifat@gmail.com",
-  cvUrl: "",
+  cvUrl: "https://drive.google.com/file/d/1ysP169x3ubXKIsYSqX-88oYOp1Zlnae-/view",
   about: "I'm a frontend developer based in Dhaka, Bangladesh, focused on turning design and product ideas into accessible, performant interfaces. I work most comfortably in React and Tailwind, and I care about the details that make a UI feel considered — layout, motion, and the small interactions in between.",
   location: "Dhaka, BD",
   role: "Frontend Developer",
