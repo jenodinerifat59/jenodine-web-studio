@@ -20,6 +20,10 @@ export type Project = {
   blurb: string;
   stack: string;
   image: string;
+  // Add the public URL of the deployed project ("" hides the Live button).
+  liveUrl: string;
+  // Add the GitHub repository URL ("" hides the GitHub button).
+  githubUrl: string;
 };
 
 export const projects: Project[] = [
@@ -29,12 +33,16 @@ export const projects: Project[] = [
       "A real-time market price tracking platform built with Next.js to help users explore daily",
     stack: "Next.js",
     image: projectNova,
+    liveUrl: "",
+    githubUrl: "",
   },
   {
     title: "Bangla News 24",
     blurb: "A modern Bangla news platform delivering category-based news with a responsive user interface.",
     stack: "Next.js",
     image: projectPulse,
+    liveUrl: "",
+    githubUrl: "",
   },
   {
     title: "Fit-Log",
@@ -42,6 +50,8 @@ export const projects: Project[] = [
       "A fitness tracking application that helps users explore workouts and manage their personalized workout plans",
     stack: "React.js",
     image: projectLedgerly,
+    liveUrl: "",
+    githubUrl: "",
   },
 ];
 
@@ -53,6 +63,8 @@ export const profile = {
   navigationName: "Jenodine Rifat",
   initials: "JR",
   introduction: "I build fast, expressive interfaces with modern web tech — turning ideas into polished, accessible products people enjoy using.",
+  // Add your WhatsApp number in international format, e.g. "8801XXXXXXXXX" ("" hides it).
+  whatsapp: "",
   email: "mdjenodineislamrifat@gmail.com",
   cvUrl: "",
   about: "I'm a frontend developer based in Dhaka, Bangladesh, focused on turning design and product ideas into accessible, performant interfaces. I work most comfortably in React and Tailwind, and I care about the details that make a UI feel considered — layout, motion, and the small interactions in between.",
